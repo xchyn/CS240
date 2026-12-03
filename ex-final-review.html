@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final review &mdash; CSCI 240</title>
+<style>
+/* multiple-choice options inside a problem summary */
+.mco{display:block;margin:.55rem 0 .1rem}
+.mcopt{display:block;margin:.12rem 0;padding-left:2.1rem;text-indent:-2.1rem}
+.mcopt b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600}
+.mcans{margin-top:.2rem}
+.mcans b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+</style>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html">CSCI 240</a>
+<span class="crumb">Final review</span>
+<nav class="topnav">
+<a href="ex-midterm-review.html">&larr; Prev</a>
+<a href="index.html">Contents</a>
+<a href="setup-logisim.html">Next &rarr;</a>
+<button class="iconbtn" id="themebtn" type="button" title="Light / dark">&#9686;</button>
+</nav>
+</div></header>
+<div class="wrap">
+<aside class="toc"><p class="toc-title">On this page</p><ol>
+<li><a href="#covers"><span class="t">F.1</span>What the final covers</a></li>
+<li><a href="#shape"><span class="t">F.2</span>The shape of the paper</a></li>
+<li><a href="#cold"><span class="t">F.3</span>What to be able to do cold</a></li>
+<li><a href="#mc"><span class="t">F.4</span>Eighteen multiple-choice questions</a></li>
+<li><a href="#worked"><span class="t">F.5</span>Twenty-one worked problems</a></li>
+<li><a href="#partb"><span class="t">F.6</span>Part B refresher</a></li>
+<li><a href="#traps"><span class="t">F.7</span>Twelve things that cost marks</a></li>
+</ol></aside>
+<main>
+<div class="chhead">
+<span class="chpart">Revision &middot; before the final</span>
+<span class="chnum">Final review</span>
+<h1>A practice paper, and how to use it</h1>
+<p class="chsum">Sixty-six problems built to the shape of the final and overlapping none of it: eighteen multiple-choice questions, twenty-one worked problems &mdash; three for each kind the paper asks &mdash; and a short refresher on the Part B topics, every one with a full solution hidden until you click.</p>
+</div>
+<p>Nothing on this page is on the final. Nothing on it is taken from the practice problems in the twelve MIPS lectures, either. That is deliberate: a revision sheet made of problems you have already worked measures your memory of the answers, not whether you can do the thing.</p>
+<p>Work each problem on paper before you open the solution. You will sit the exam with no simulator and no calculator, so practising with MARS open teaches you the wrong skill. Open MARS afterwards to check, by all means &mdash; that is what it is for.</p>
+<h2 id="covers"><span class="secnum">F.1</span>What the final covers</h2>
+<p>The final is <strong>Tuesday 15 December, 1:45&ndash;3:45 PM</strong>: two hours, in person, closed book, no calculator and no simulator.</p>
+<div class="box note"><span class="bt">Part A is not cumulative</span>
+<p>Part A &mdash; the whole 100 points of your final exam grade &mdash; covers <strong>only the MIPS assembly language material taught after the midterm</strong>: Lectures 1 to 12 of the MIPS sequence. Circuits, Boolean algebra, K-maps, number bases and floating point are not on Part A at all.</p></div>
+<div class="box warn"><span class="bt">Part B is optional, and only for some students</span>
+<p>Part B is a separate 20-point make-up section on the pre-midterm material. Attempt it <strong>only if you scored below 50 on the midterm</strong> and want to make up your score. The points you earn there are added to your midterm score, which cannot rise above 50. It can never lower anything.</p>
+<p>If your midterm was 50 or above, Part B has nothing to offer you. Spend the whole two hours on Part A.</p></div>
+<p>Part A is about 90 minutes of work and Part B about 25, so a student sitting both has very little slack. Finish Part A first.</p>
+<p>Topic by topic, Part A can ask you about anything in these:</p>
+<ol class="revplan">
+<li><a href="mips-01-first-program.html">Registers, the programming model, and the four syscall services</a></li>
+<li><a href="mips-02-arithmetic-and-bits.html">Arithmetic, immediates, bitwise operations, shifts, and HI/LO</a></li>
+<li><a href="mips-03-decisions-and-branches.html">Comparing, branching, fall-through, and compound conditions</a></li>
+<li><a href="mips-04-loops.html">Counter loops, sentinel loops, and the five parts</a></li>
+<li><a href="mips-05-nested-loops.html">Nested loops and keeping two counters apart</a></li>
+<li><a href="mips-06-memory-arrays-strings.html">Byte-addressed memory, declarations, alignment, arrays and strings</a></li>
+<li><a href="mips-07-functions.html">Leaf functions, arguments, return values, and the register contract</a></li>
+<li><a href="mips-09-stack-and-nested-calls.html">The stack, saving $ra, and caller-save across a call</a></li>
+<li><a href="mips-10-heap-and-records.html">Heap allocation and records laid out by byte offset</a></li>
+<li><a href="mips-11-recursion.html">Recursion, the base case, and the frame</a></li>
+</ol>
+<p><a href="mips-08-review-and-translation.html">Lecture 8</a> and <a href="mips-12-practice-and-review.html">Lecture 12</a> introduce no new material &mdash; they are translation practice, which is exactly what the paper asks for, so they are worth a second pass.</p>
+<h2 id="shape"><span class="secnum">F.2</span>The shape of the paper</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Problem</th><th>What it asks</th><th>Points</th></tr></thead><tbody>
+<tr><td>1</td><td>Fifteen multiple-choice questions, 2 points each</td><td>30</td></tr>
+<tr><td>2</td><td>Arithmetic, bits, and HI/LO</td><td>10</td></tr>
+<tr><td>3</td><td>Decisions and branches</td><td>10</td></tr>
+<tr><td>4</td><td>Loops, including a nested-loop trace</td><td>10</td></tr>
+<tr><td>5</td><td>Memory, arrays, and strings</td><td>10</td></tr>
+<tr><td>6</td><td>Functions and the register contract</td><td>10</td></tr>
+<tr><td>7</td><td>Heap memory and records</td><td>10</td></tr>
+<tr><td>8</td><td>Recursion</td><td>10</td></tr>
+<tr><td>B</td><td>Four make-up problems, 5 points each</td><td>20</td></tr>
+</tbody></table></div>
+<p>You answer all of Problems 1 to 8 &mdash; there is no choice to make and nothing to leave blank, unlike the midterm. Each problem has two lettered sub-parts, and the points are split between them.</p>
+<p>The questions come in four shapes, and this page has examples of all four: <strong>translate</strong> C++ into MIPS, <strong>trace</strong> a given program and say what it prints, <strong>lay out</strong> data and give addresses, and <strong>explain</strong> why a rule exists.</p>
+<h2 id="cold"><span class="secnum">F.3</span>What to be able to do cold</h2>
+<p>None of this is given to you in the exam. If you can write out the four tables below from memory in two minutes, you have removed most of the ways to lose marks by accident.</p>
+<p><strong>The registers you use.</strong> <code>$zero</code> is always 0. <code>$v0</code> carries the syscall service number and a leaf function’s return value; <code>$v1</code> carries a recursive function’s. <code>$a0</code>&ndash;<code>$a3</code> are arguments, and <code>$a0</code> doubles as the syscall argument. <code>$t0</code>&ndash;<code>$t9</code> are free for anyone to use; <code>$s0</code>&ndash;<code>$s7</code> must be handed back unchanged. <code>$sp</code> is the stack pointer and <code>$ra</code> the return address.</p>
+<p><strong>The services.</strong> 1 print integer &middot; 4 print string &middot; 5 read integer &middot; 8 read string &middot; 9 allocate heap bytes &middot; 10 exit &middot; 11 print character. The number goes in <code>$v0</code>; the argument, if any, in <code>$a0</code>; the answer, if any, comes back in <code>$v0</code>.</p>
+<p><strong>The sizes.</strong> A word is 4 bytes and must start on an address that is a multiple of 4. A character is 1 byte. <code>.asciiz</code> adds a terminating zero and so costs one byte more than the characters you can see. Element <em>i</em> of a word array is at base + <em>i</em> &times; 4.</p>
+<p><strong>The call sequence.</strong> <code>jal</code> jumps and puts the return address in <code>$ra</code>; <code>jr $ra</code> goes back. A function that calls another saves <code>$ra</code> on the stack first:</p>
+<pre>addiu $sp, $sp, -4
+sw   $ra, 0($sp)
+...
+lw   $ra, 0($sp)
+addiu $sp, $sp, 4
+jr   $ra</pre>
+<div class="box note"><span class="bt">One habit worth more than any table</span>
+<p>Before you translate anything, write a two-line register map in the margin: <em>$t0 is i, $t1 is the running total, $t2 is the address</em>. It takes ten seconds, it stops you reusing a register by accident, and under the syllabus’s show-your-work rule it is itself working.</p></div>
+<h2 id="mc"><span class="secnum">F.4</span>Eighteen multiple-choice questions</h2>
+<p>Two points each on the paper, and no reasoning is required there &mdash; but work out <em>why</em> the other three are wrong here. Every wrong option below is a specific mistake, and the one you are drawn to tells you what to go back and read.</p>
+<details class="prob"><summary data-label="A1 &middot; Lecture 1 · registers and memory">Which single instruction leaves the <em>address</em> of <code>total</code> in $t0?<span class="mco"><span class="mcopt"><b>(A)</b> <code>la $t0, total</code></span><span class="mcopt"><b>(B)</b> <code>li $t0, total</code></span><span class="mcopt"><b>(C)</b> <code>move $t0, total</code></span><span class="mcopt"><b>(D)</b> <code>lw $t0, total</code></span></span></summary><div class="sol"><p class="mcans"><b>A</b> &mdash; <code>la $t0, total</code></p><p><code>la</code> loads an address; <code>lw</code> goes to that address and brings back the word stored there. <code>move</code> copies between two registers and cannot take a label at all.</p></div></details>
+<details class="prob"><summary data-label="A2 &middot; Lecture 1 · syscall services">A program sets <code>$v0</code> to 4 and leaves the number 7 in <code>$a0</code>, then executes <code>syscall</code>. What happens?<span class="mco"><span class="mcopt"><b>(A)</b> It prints nothing and moves on.</span><span class="mcopt"><b>(B)</b> It treats 7 as an address and prints whatever bytes it finds there.</span><span class="mcopt"><b>(C)</b> The assembler refuses the program.</span><span class="mcopt"><b>(D)</b> It prints <code>7</code>.</span></span></summary><div class="sol"><p class="mcans"><b>B</b> &mdash; It treats 7 as an address and prints whatever bytes it finds there.</p><p>Service 4 prints a <em>string</em>, so it reads $a0 as the address of the first byte. Address 7 is not in the data segment, so MARS reports a bad address. Printing the number 7 needs service 1.</p></div></details>
+<details class="prob"><summary data-label="A3 &middot; Lecture 6 · directives"><code>buf: .space 12</code> is declared. What does the program get?<span class="mco"><span class="mcopt"><b>(A)</b> Nothing &mdash; <code>.space</code> only moves the location counter.</span><span class="mcopt"><b>(B)</b> Twelve words of storage, zeroed.</span><span class="mcopt"><b>(C)</b> Twelve bytes of storage, with no particular contents promised.</span><span class="mcopt"><b>(D)</b> A string twelve characters long.</span></span></summary><div class="sol"><p class="mcans"><b>C</b> &mdash; Twelve bytes of storage, with no particular contents promised.</p><p><code>.space</code> counts bytes, like every other size in the data segment. MARS happens to zero it, but the directive itself only reserves room.</p></div></details>
+<details class="prob"><summary data-label="A4 &middot; Lecture 2 · immediates">Why can a program not write <code>addi $t0, $t1, 100000</code>?<span class="mco"><span class="mcopt"><b>(A)</b> <code>addi</code> only accepts constants below 256.</span><span class="mcopt"><b>(B)</b> Nothing is wrong with it.</span><span class="mcopt"><b>(C)</b> Immediates must be positive.</span><span class="mcopt"><b>(D)</b> The constant has to fit the instruction's 16-bit immediate field.</span></span></summary><div class="sol"><p class="mcans"><b>D</b> &mdash; The constant has to fit the instruction's 16-bit immediate field.</p><p>The constant travels inside the instruction word, and only 16 bits are set aside for it. Larger constants go into a register with <code>li</code> first, which the assembler expands into more than one instruction.</p></div></details>
+<details class="prob"><summary data-label="A5 &middot; Lecture 2 · masks">Which instruction clears <em>only</em> bit 3 of $t1, leaving every other bit as it was?<span class="mco"><span class="mcopt"><b>(A)</b> <code>ori $t0, $t1, 8</code></span><span class="mcopt"><b>(B)</b> <code>andi $t0, $t1, 0xFFF7</code></span><span class="mcopt"><b>(C)</b> <code>xori $t0, $t1, 8</code></span><span class="mcopt"><b>(D)</b> <code>andi $t0, $t1, 8</code></span></span></summary><div class="sol"><p class="mcans"><b>B</b> &mdash; <code>andi $t0, $t1, 0xFFF7</code></p><p>To clear a bit with AND the mask needs a 0 in that position and 1 everywhere else. 0xFFF7 is 1111 1111 1111 0111. Masking with 8 does the opposite: it keeps bit 3 and clears the rest.</p></div></details>
+<details class="prob"><summary data-label="A6 &middot; Lecture 2 · shifts">$t1 holds &minus;20. What is in $t0 after <code>sra $t0, $t1, 2</code>?<span class="mco"><span class="mcopt"><b>(A)</b> 1073741819</span><span class="mcopt"><b>(B)</b> &minus;80</span><span class="mcopt"><b>(C)</b> 5</span><span class="mcopt"><b>(D)</b> &minus;5</span></span></summary><div class="sol"><p class="mcans"><b>D</b> &mdash; &minus;5</p><p><code>sra</code> fills from the left with copies of the sign bit, so a negative value stays negative: &minus;20 shifted right two places is &minus;5. <code>srl</code> would fill with zeros and give a large positive number instead.</p></div></details>
+<details class="prob"><summary data-label="A7 &middot; Lecture 2 · HI and LO">$t1 holds 6 and $t2 holds 7. After <code>mult $t1, $t2</code>, what is in HI?<span class="mco"><span class="mcopt"><b>(A)</b> 0</span><span class="mcopt"><b>(B)</b> 6</span><span class="mcopt"><b>(C)</b> The instruction does not touch HI.</span><span class="mcopt"><b>(D)</b> 42</span></span></summary><div class="sol"><p class="mcans"><b>A</b> &mdash; 0</p><p>The 64-bit product is 42, which needs only the low half. HI holds the high 32 bits, all zeros here. That is why <code>mflo</code> alone appears to work until the numbers get big.</p></div></details>
+<details class="prob"><summary data-label="A8 &middot; Lecture 3 · comparing">$t1 holds 10. What is in $t0 after <code>slti $t0, $t1, 10</code>?<span class="mco"><span class="mcopt"><b>(A)</b> &minus;1</span><span class="mcopt"><b>(B)</b> 1</span><span class="mcopt"><b>(C)</b> 0</span><span class="mcopt"><b>(D)</b> 10</span></span></summary><div class="sol"><p class="mcans"><b>C</b> &mdash; 0</p><p>The test is strictly less than, and 10 is not less than 10, so the flag is 0. Boundary values are where off-by-one errors live; try them first.</p></div></details>
+<details class="prob"><summary data-label="A9 &middot; Lecture 3 · cascades">A program tests <code>x &ge; 90</code>, and if that fails tests <code>x &ge; 80</code>. Why does the second test need no upper bound?<span class="mco"><span class="mcopt"><b>(A)</b> Because the compiler adds one.</span><span class="mcopt"><b>(B)</b> It does need one; the program is wrong.</span><span class="mcopt"><b>(C)</b> Because <code>bge</code> already checks both ends.</span><span class="mcopt"><b>(D)</b> Because reaching the second test means the first one failed, so x is already known to be below 90.</span></span></summary><div class="sol"><p class="mcans"><b>D</b> &mdash; Because reaching the second test means the first one failed, so x is already known to be below 90.</p><p>Order does the work. Anything 90 or above left along the first branch, so control only reaches the second test for values below 90.</p></div></details>
+<details class="prob"><summary data-label="A10 &middot; Lecture 4 · loop bounds">A loop sets <code>i = 0</code>, continues while <code>i &lt; n</code>, and adds 1 to i each pass. How many times does the body run when n is 0?<span class="mco"><span class="mcopt"><b>(A)</b> None</span><span class="mcopt"><b>(B)</b> It never stops</span><span class="mcopt"><b>(C)</b> Twice</span><span class="mcopt"><b>(D)</b> Once</span></span></summary><div class="sol"><p class="mcans"><b>A</b> &mdash; None</p><p>The test is made before the body, and 0 &lt; 0 is false, so the body is skipped entirely. A loop that tested after the body would run once.</p></div></details>
+<details class="prob"><summary data-label="A11 &middot; Lecture 5 · nested loops">An outer loop runs i from 1 to 3. The inner loop runs j from i to 3. How many times does the inner body run in total?<span class="mco"><span class="mcopt"><b>(A)</b> 27</span><span class="mcopt"><b>(B)</b> 9</span><span class="mcopt"><b>(C)</b> 6</span><span class="mcopt"><b>(D)</b> 3</span></span></summary><div class="sol"><p class="mcans"><b>C</b> &mdash; 6</p><p>Three passes, then two, then one: 3 + 2 + 1 = 6. The inner count depends on the outer counter, which is why the inner start value must be reset inside the outer body.</p></div></details>
+<details class="prob"><summary data-label="A12 &middot; Lecture 6 · alignment"><code>flag: .byte 1</code> is followed immediately by <code>count: .word 5</code>. How many bytes sit between them belonging to neither?<span class="mco"><span class="mcopt"><b>(A)</b> 1</span><span class="mcopt"><b>(B)</b> 3</span><span class="mcopt"><b>(C)</b> 4</span><span class="mcopt"><b>(D)</b> 0</span></span></summary><div class="sol"><p class="mcans"><b>B</b> &mdash; 3</p><p>The byte occupies one address; the word must start on a multiple of 4, so the assembler skips three bytes of padding. This is why label addresses are not simply one after another.</p></div></details>
+<details class="prob"><summary data-label="A13 &middot; Lecture 6 · addresses"><code>b: .byte 4, 8, 15, 16, 23, 42</code>. Which address holds <code>b[5]</code>?<span class="mco"><span class="mcopt"><b>(A)</b> The address of b plus 4</span><span class="mcopt"><b>(B)</b> The address of b plus 6</span><span class="mcopt"><b>(C)</b> The address of b plus 5</span><span class="mcopt"><b>(D)</b> The address of b plus 20</span></span></summary><div class="sol"><p class="mcans"><b>C</b> &mdash; The address of b plus 5</p><p>For an array of <em>bytes</em> the index and the byte offset are the same number. The &times; 4 scaling applies to word arrays, not to every array.</p></div></details>
+<details class="prob"><summary data-label="A14 &middot; Lecture 6 · bytes">A byte in memory holds 0x7F. Do <code>lb</code> and <code>lbu</code> put different values in the register?<span class="mco"><span class="mcopt"><b>(A)</b> No: both give 127, because the top bit of the byte is 0.</span><span class="mcopt"><b>(B)</b> No: both give &minus;1.</span><span class="mcopt"><b>(C)</b> Yes: 127 and &minus;1.</span><span class="mcopt"><b>(D)</b> Yes: &minus;1 and 127.</span></span></summary><div class="sol"><p class="mcans"><b>A</b> &mdash; No: both give 127, because the top bit of the byte is 0.</p><p>Sign extension only matters when the byte's top bit is 1. 0x7F is 0111 1111, so both instructions agree. Change the byte to 0x80 and they stop agreeing.</p></div></details>
+<details class="prob"><summary data-label="A15 &middot; Lecture 7 · the return address">Why must a function that calls another function save <code>$ra</code>?<span class="mco"><span class="mcopt"><b>(A)</b> Because <code>jr</code> can only be used once.</span><span class="mcopt"><b>(B)</b> It does not have to; the hardware keeps a stack of return addresses.</span><span class="mcopt"><b>(C)</b> Because $ra is a saved register and every function must preserve it.</span><span class="mcopt"><b>(D)</b> Because the inner <code>jal</code> overwrites $ra with an address inside this function.</span></span></summary><div class="sol"><p class="mcans"><b>D</b> &mdash; Because the inner <code>jal</code> overwrites $ra with an address inside this function.</p><p><code>jal</code> always writes the return address into $ra. A second <code>jal</code> therefore destroys the first one, and the outer function would return into its own body.</p></div></details>
+<details class="prob"><summary data-label="A16 &middot; Lecture 9 · the register contract">A function uses $t3 for working storage and then returns. Must it restore $t3's old value first?<span class="mco"><span class="mcopt"><b>(A)</b> Yes, every register must be handed back unchanged.</span><span class="mcopt"><b>(B)</b> No &mdash; the $t registers are the ones a function may use freely; protecting them is the caller's job.</span><span class="mcopt"><b>(C)</b> Only if the caller also used $t3.</span><span class="mcopt"><b>(D)</b> Only if the function made a call of its own.</span></span></summary><div class="sol"><p class="mcans"><b>B</b> &mdash; No &mdash; the $t registers are the ones a function may use freely; protecting them is the caller's job.</p><p>That is the whole point of splitting the registers into two groups. The $s registers carry the promise; the $t registers do not.</p></div></details>
+<details class="prob"><summary data-label="A17 &middot; Lecture 10 · the heap">A program will store three integers in a heap block. It asks service 9 for 7 bytes. What is wrong?<span class="mco"><span class="mcopt"><b>(A)</b> Service 9 cannot allocate fewer than 16 bytes.</span><span class="mcopt"><b>(B)</b> Nothing; the block will be padded automatically.</span><span class="mcopt"><b>(C)</b> Service 9 counts words, not bytes.</span><span class="mcopt"><b>(D)</b> Three integers need 12 bytes, and a request of 7 leaves the third one outside the block.</span></span></summary><div class="sol"><p class="mcans"><b>D</b> &mdash; Three integers need 12 bytes, and a request of 7 leaves the third one outside the block.</p><p>Each integer is a word, four bytes. Ask for what you will actually use: elements &times; size. A short block does not fail at the request; it fails later, when a store runs past the end.</p></div></details>
+<details class="prob"><summary data-label="A18 &middot; Lecture 11 · recursion">A recursive function restores <code>$ra</code> from the stack <em>before</em> making its recursive call rather than after it. What goes wrong?<span class="mco"><span class="mcopt"><b>(A)</b> The answer comes back in $v0 instead of $v1.</span><span class="mcopt"><b>(B)</b> Nothing, as long as the stack pointer is restored too.</span><span class="mcopt"><b>(C)</b> The recursive call overwrites $ra again, so the function returns to the wrong place.</span><span class="mcopt"><b>(D)</b> The base case never runs.</span></span></summary><div class="sol"><p class="mcans"><b>C</b> &mdash; The recursive call overwrites $ra again, so the function returns to the wrong place.</p><p>The saved copy is only useful if it is put back <em>after</em> everything that could overwrite it. Restoring early is the same as not saving at all.</p></div></details>
+<h2 id="worked"><span class="secnum">F.5</span>Twenty-one worked problems</h2>
+<p>Three for each problem on the paper, in the same order, every one with the same two-part shape the exam uses. Give yourself about ten minutes a problem &mdash; that is what you will have.</p>
+<p>Work the first of each three before the exam and you have seen every kind of question once. Work all three and you have seen the ways each one can be asked.</p>
+<h3>Problem 2 &middot; Arithmetic, bits and HI/LO</h3>
+<details class="prob"><summary data-label="W1.1 (a) · Lecture 2"><code>a</code> is in $s0 and <code>b</code> is in $s1. Translate <code>result = 3 * a - (b + 2);</code> into MIPS, leaving the answer in $s2 and leaving $s0 and $s1 as you found them.</summary><div class="sol"><pre>mul  $t0, $s0, 3        # 3 * a
+addi $t1, $s1, 2        # b + 2
+sub  $s2, $t0, $t1</pre><p>Three instructions, two temporaries, and neither input touched. With a = 9 and b = 4 the answer is 27 &minus; 6 = <strong>21</strong>.</p><p>The bracket in the C++ is not optional punctuation: computing <code>3*a - b</code> and then adding 2 gives 25, not 21.</p></div></details>
+<details class="prob"><summary data-label="W1.1 (b) · Lecture 2">$t0 holds 45 and $t1 holds 7. Give the contents of $t2 and $t3 after these three instructions, and say which register holds which answer.<pre>div  $t0, $t1
+mflo $t2
+mfhi $t3</pre></summary><div class="sol"><p>45 = 6 &times; 7 + 3.</p><p><strong>$t2 = 6</strong>, the quotient, which division leaves in LO. <strong>$t3 = 3</strong>, the remainder, which it leaves in HI.</p><p>The two are easy to swap and nothing complains if you do, so fix the order by what the words mean: <em>lo</em> for the answer you were after, <em>hi</em> for what was left over.</p></div></details>
+<details class="prob"><summary data-label="W1.2 (a) · Lecture 2"><code>a</code> is in $s0. Translate <code>result = (a - 5) * (a - 5);</code> into MIPS, leaving the answer in $s1 and computing the bracket only once.</summary><div class="sol"><pre>addi $t0, $s0, -5       # a - 5, once
+mul  $s1, $t0, $t0      # squared</pre><p>With a = 12 the answer is 7 &times; 7 = <strong>49</strong>.</p><p>Computing <code>a - 5</code> twice is not wrong, but it is two instructions where one will do, and on a problem that says &ldquo;once&rdquo; it costs a mark. A sub-expression that appears twice goes into a register.</p></div></details>
+<details class="prob"><summary data-label="W1.2 (b) · Lecture 2">$t0 holds 0xB4. Give the contents of $t1 and $t2, in decimal, after these two instructions, and say what each one has extracted.<pre>andi $t1, $t0, 0x0F
+srl  $t2, $t0, 4</pre></summary><div class="sol"><p>0xB4 is <span class="bin">1011 0100</span>.</p><p><strong>$t1 = 4.</strong> The mask keeps the low four bits, <span class="bin">0100</span> &mdash; the low hexadecimal digit.</p><p><strong>$t2 = 11.</strong> Shifting right by four drops that digit and brings the high one down: <span class="bin">1011</span>, which is 0xB = 11.</p><p>Together they split a byte into its two hexadecimal digits. Mask to keep the low part, shift to bring down the high part.</p></div></details>
+<details class="prob"><summary data-label="W1.3 (a) · Lecture 2"><code>a</code> is in $s0 and <code>b</code> is in $s1. Translate <code>result = a * 10 - b;</code> into $s2 <em>without using</em> <code>mul</code>, <code>mult</code> or <code>div</code>.</summary><div class="sol"><pre>sll  $t0, $s0, 3        # a * 8
+sll  $t1, $s0, 1        # a * 2
+add  $t0, $t0, $t1      # a * 10
+sub  $s2, $t0, $s1</pre><p>10 is 8 + 2, and both are powers of two, so two shifts and an addition replace the multiply. With a = 7 and b = 4 the answer is 70 &minus; 4 = <strong>66</strong>.</p><p>The same trick works for any small constant: write it as a sum of powers of two. 10 = 2&sup3; + 2&sup1;, so shift by 3 and by 1.</p></div></details>
+<details class="prob"><summary data-label="W1.3 (b) · Lecture 2">$t1 and $t2 both hold 70000. A student writes <code>mult $t1, $t2</code> then <code>mflo $t3</code> and reports $t3 as the product. Give the contents of HI and LO, and say what is wrong.</summary><div class="sol"><p>70000 &times; 70000 = 4,900,000,000, which does not fit in 32 bits &mdash; the largest unsigned 32-bit value is 4,294,967,295.</p><p><strong>HI = 0x00000001</strong> and <strong>LO = 0x24101100</strong>. Together they are the 64-bit product; LO on its own is 605,032,704, which is not the answer to anything.</p><p>This is exactly why <code>mult</code> has two result registers and why the <code>mul</code> pseudo-instruction, which gives you one, is only safe when you know the product fits.</p></div></details>
+<h3>Problem 3 &middot; Decisions and branches</h3>
+<details class="prob"><summary data-label="W2.1 (a) · Lecture 3">Write a complete program that reads one integer with service 5 and prints <code>even</code> or <code>odd</code>. Declare the two strings yourself.</summary><div class="sol"><pre>        .data
+ev:     .asciiz "even"
+od:     .asciiz "odd"
+        .text
+main:   li   $v0, 5
+        syscall
+        andi $t0, $v0, 1       # 1 when odd
+        bnez $t0, isodd
+        la   $a0, ev
+        j    show
+isodd:  la   $a0, od
+show:   li   $v0, 4
+        syscall
+        li   $v0, 10
+        syscall</pre><p>Masking with 1 keeps the lowest bit, which is exactly the parity. <code>rem $t0, $v0, 2</code> works too, but costs a division.</p><p>Careful with negatives if you use <code>rem</code>: in MIPS <code>&minus;7 % 2</code> is &minus;1, not 1, so a test for <code>== 1</code> would call &minus;7 even. The mask has no such problem.</p></div></details>
+<details class="prob"><summary data-label="W2.1 (b) · Lecture 3">Give exactly what this fragment prints for <code>$t0 = 5</code>, and then for <code>$t0 = &minus;5</code>.<pre>        blez $t0, neg
+        li   $a0, 1
+neg:    li   $a0, 2
+        li   $v0, 1
+        syscall</pre></summary><div class="sol"><p>Both inputs print <strong>2</strong>.</p><p>When $t0 is 5 the branch is not taken, <code>li $a0, 1</code> runs, and then execution carries straight on into the line labelled <code>neg</code>, which overwrites $a0 with 2. A label marks a place; it does not stop control arriving there from above.</p><p>The repair is one instruction &mdash; a <code>j</code> over the second arm:</p><pre>        blez $t0, neg
+        li   $a0, 1
+        j    show
+neg:    li   $a0, 2
+show:   li   $v0, 1
+        syscall</pre></div></details>
+<details class="prob"><summary data-label="W2.2 (a) · Lecture 3">Write a complete program that reads two integers and prints the larger of them, or the word <code>equal</code> if they are the same.</summary><div class="sol"><pre>        .data
+eq:     .asciiz "equal"
+        .text
+main:   li   $v0, 5
+        syscall
+        move $t0, $v0
+        li   $v0, 5
+        syscall
+        move $t1, $v0
+        beq  $t0, $t1, same
+        bgt  $t0, $t1, first
+        move $a0, $t1
+        j    show
+first:  move $a0, $t0
+show:   li   $v0, 1
+        syscall
+        j    done
+same:   li   $v0, 4
+        la   $a0, eq
+        syscall
+done:   li   $v0, 10
+        syscall</pre><p>Test equality first. Once it has failed, <code>bgt</code> settles the rest, and no second comparison is needed.</p><p>The two outcomes print with <em>different services</em> &mdash; 1 for the number, 4 for the word &mdash; so they cannot share a single print at the end. That is why there is a <code>j done</code> after the number.</p></div></details>
+<details class="prob"><summary data-label="W2.2 (b) · Lecture 3">For which values of $t0 does this fragment reach <code>yes</code>? Describe the set in words.<pre>        blt  $t0, 10, no
+        bgt  $t0, 20, no
+        j    yes</pre></summary><div class="sol"><p>Every integer from <strong>10 to 20 inclusive</strong>.</p><p>Each test sends a failing value away, so only a value that survives both reaches <code>yes</code>. <code>blt $t0, 10</code> removes everything below 10, leaving 10 itself; <code>bgt $t0, 20</code> removes everything above 20, leaving 20 itself. Both endpoints are in.</p><p>This is the AND shape: <em>branch away on failure, fall through on success</em>. The OR shape is its mirror &mdash; branch <em>to</em> the action on success, and fall past it when every test has failed.</p><p>Swapping <code>blt</code> for <code>ble</code> would quietly exclude 10, which is the kind of error that only shows up on one input.</p></div></details>
+<details class="prob"><summary data-label="W2.3 (a) · Lecture 3">Write a complete program that reads one integer and prints <code>1</code> if it is positive, <code>0</code> if it is zero, and <code>-1</code> if it is negative.</summary><div class="sol"><pre>        .text
+main:   li   $v0, 5
+        syscall
+        move $t0, $v0
+        bgtz $t0, pos
+        bltz $t0, neg
+        li   $a0, 0
+        j    show
+pos:    li   $a0, 1
+        j    show
+neg:    li   $a0, -1
+show:   li   $v0, 1
+        syscall
+        li   $v0, 10
+        syscall</pre><p>Three outcomes need two tests, not three: once positive and negative have both been ruled out, zero is the only thing left, so the middle case needs no test of its own.</p><p>Both of the first two arms end in <code>j show</code>. Without them the positive case would run on through the negative case and print &minus;1.</p></div></details>
+<details class="prob"><summary data-label="W2.3 (b) · Lecture 3">A program must act only when <code>x</code> is negative <strong>or</strong> greater than 100. A student writes this. What does it actually do, and what is the repair?<pre>        bgez $t0, skip
+        bltz $t0, skip
+        jal  act
+skip:</pre></summary><div class="sol"><p>It never calls <code>act</code> at all. Every integer is either &ge; 0 or &lt; 0, so one of the two branches always fires.</p><p>The student has used the <strong>AND</strong> shape &mdash; branch away on each failure &mdash; for an <strong>OR</strong> condition. For an OR, each test that <em>succeeds</em> jumps to the action, and falling off the end means every test failed:</p><pre>        bltz $t0, doit
+        bgt  $t0, 100, doit
+        j    skip
+doit:   jal  act
+skip:</pre><p>A quick way to catch this before the exam: try one value that should pass and one that should fail. Here <em>nothing</em> passes, which is a very loud failure once you test it.</p></div></details>
+<h3>Problem 4 &middot; Loops</h3>
+<details class="prob"><summary data-label="W3.1 (a) · Lecture 4">Write a complete program that reads one integer <code>n</code> in the range 1 to 8 and prints <code>n!</code> &mdash; the product 1 &times; 2 &times; &hellip; &times; n.</summary><div class="sol"><pre>        .text
+main:   li   $v0, 5
+        syscall
+        move $t0, $v0          # n
+        li   $t1, 1            # i
+        li   $t2, 1            # product so far
+loop:   bgt  $t1, $t0, done
+        mul  $t2, $t2, $t1
+        addi $t1, $t1, 1
+        j    loop
+done:   li   $v0, 1
+        move $a0, $t2
+        syscall
+        li   $v0, 10
+        syscall</pre><p>The accumulator starts at <strong>1</strong>, not 0 &mdash; starting a product at zero gives zero whatever you multiply by.</p><p>n = 5 gives 120; n = 8 gives 40320. The range is capped at 8 for a reason: 13! already overflows 32 bits.</p></div></details>
+<details class="prob"><summary data-label="W3.1 (b) · Lecture 5">Give exactly what this program prints.<pre>        .text
+main:   li   $t0, 1
+outer:  bgt  $t0, 4, done
+        move $t1, $t0
+inner:  bgt  $t1, 4, next
+        li   $v0, 1
+        move $a0, $t1
+        syscall
+        addi $t1, $t1, 1
+        j    inner
+next:   li   $v0, 11
+        li   $a0, 10
+        syscall
+        addi $t0, $t0, 1
+        j    outer
+done:   li   $v0, 10
+        syscall</pre></summary><div class="sol"><p>Four lines, each starting one later than the last:</p><pre>1234
+234
+34
+4</pre><p>The inner counter is set from the <em>outer</em> counter at the top of each outer pass, so each row begins where the previous one began plus one. Setting it to a fixed 1 instead would print the same row four times.</p></div></details>
+<details class="prob"><summary data-label="W3.2 (a) · Lecture 4">Write a complete program that reads integers with service 5 until the value 0 is entered, then prints the largest value it read. At least one value comes before the 0.</summary><div class="sol"><pre>        .text
+main:   li   $v0, 5
+        syscall
+        move $t0, $v0          # the first value is the best so far
+loop:   li   $v0, 5
+        syscall
+        beqz $v0, done
+        ble  $v0, $t0, loop
+        move $t0, $v0
+        j    loop
+done:   li   $v0, 1
+        move $a0, $t0
+        syscall
+        li   $v0, 10
+        syscall</pre><p>Seeding the maximum with the <em>first value read</em> is the whole trick. Starting it at 0 would be wrong for a run of negative numbers, and there is no &ldquo;smallest possible integer&rdquo; you can safely write down in an exam.</p><p>Reading &minus;5, &minus;2, &minus;9, 0 prints &minus;2.</p></div></details>
+<details class="prob"><summary data-label="W3.2 (b) · Lecture 5">Give exactly what this program prints.<pre>        .text
+main:   li   $t0, 1
+outer:  bgt  $t0, 3, done
+        li   $t1, 1
+inner:  bgt  $t1, 3, next
+        add  $t2, $t0, $t1
+        li   $v0, 1
+        move $a0, $t2
+        syscall
+        li   $v0, 11
+        li   $a0, 32
+        syscall
+        addi $t1, $t1, 1
+        j    inner
+next:   li   $v0, 11
+        li   $a0, 10
+        syscall
+        addi $t0, $t0, 1
+        j    outer
+done:   li   $v0, 10
+        syscall</pre></summary><div class="sol"><p>A three-by-three addition table &mdash; row <em>i</em>, column <em>j</em> holds <em>i</em> + <em>j</em> &mdash; one row per outer pass:</p><pre>2 3 4 
+3 4 5 
+4 5 6 </pre><p>Each row ends with a trailing space before the newline, because the space is printed after every number including the last. Say so if you are asked for the output exactly.</p><p>The inner counter is reset to 1 at the top of every outer pass. Move that <code>li $t1, 1</code> above <code>outer:</code> and the second and third rows come out empty.</p></div></details>
+<details class="prob"><summary data-label="W3.3 (a) · Lecture 4">Write a complete program that reads one integer <code>n</code> and prints the sum of the odd integers from 1 up to and including n. For n below 1 it prints 0.</summary><div class="sol"><pre>        .text
+main:   li   $v0, 5
+        syscall
+        move $t0, $v0          # n
+        li   $t1, 1            # i, the next odd number
+        li   $t2, 0            # total
+loop:   bgt  $t1, $t0, done
+        add  $t2, $t2, $t1
+        addi $t1, $t1, 2
+        j    loop
+done:   li   $v0, 1
+        move $a0, $t2
+        syscall
+        li   $v0, 10
+        syscall</pre><p>Stepping by 2 from 1 visits only the odd numbers, so no test for oddness is needed at all. n = 9 gives 1 + 3 + 5 + 7 + 9 = <strong>25</strong>; n = 0 never enters the loop and prints 0.</p><p>Now check an even bound: n = 8 gives <strong>16</strong>, not 25, because 9 is past the bound and the loop has already stopped. An inclusive bound and an even bound are two different things to test, and a loop that is right on one can be wrong on the other.</p></div></details>
+<details class="prob"><summary data-label="W3.3 (b) · Lecture 5">This loop is meant to print the numbers 5, 4, 3, 2, 1. It prints nothing. Find the fault and give the corrected loop.<pre>        li   $t0, 5
+loop:   bgt  $t0, 1, done
+        li   $v0, 1
+        move $a0, $t0
+        syscall
+        addi $t0, $t0, -1
+        j    loop
+done:</pre></summary><div class="sol"><p>The test is inverted. <code>bgt $t0, 1, done</code> leaves the loop when the counter is <em>above</em> 1, and the counter starts at 5, so the body never runs once.</p><p>For a countdown the loop should continue while the counter is at least 1, which means leaving when it drops below 1:</p><pre>        li   $t0, 5
+loop:   blt  $t0, 1, done
+        li   $v0, 1
+        move $a0, $t0
+        syscall
+        addi $t0, $t0, -1
+        j    loop
+done:</pre><p>A loop that prints nothing and a loop that never stops are the same mistake seen from the two sides: the test and the update disagree about which direction the counter is travelling.</p></div></details>
+<h3>Problem 5 &middot; Memory, arrays and strings</h3>
+<details class="prob"><summary data-label="W4.1 (a) · Lecture 6">The data section below starts at 0x10010000. Give the address of each label and the total number of bytes the three declarations occupy, padding included.<pre>tag:    .byte   7
+list:   .word   3, 1, 4
+name:   .asciiz "Lee"</pre></summary><div class="sol"><p><code>tag</code> &mdash; <strong>0x10010000</strong>, one byte.</p><p><code>list</code> &mdash; <strong>0x10010004</strong>. A word array has to start on a multiple of 4, so the assembler skips 0x…01 to 0x…03. Three words is twelve bytes, through 0x1001000F.</p><p><code>name</code> &mdash; <strong>0x10010010</strong>. Four bytes: <code>L</code>, <code>e</code>, <code>e</code> and the terminating zero that <code>.asciiz</code> adds.</p><p>Total: 1 + 3 padding + 12 + 4 = <strong>20 bytes</strong>, of which three belong to no label at all.</p></div></details>
+<details class="prob"><summary data-label="W4.1 (b) · Lecture 6"><code>list</code> is the four-word array <code>8, 2, 9, 5</code>. Write the instructions that swap its first and last elements, leaving the change in memory.</summary><div class="sol"><pre>la   $t0, list
+lw   $t1, 0($t0)        # first
+lw   $t2, 12($t0)       # last: 3 * 4 bytes
+sw   $t2, 0($t0)
+sw   $t1, 12($t0)</pre><p>Both values have to be in registers <em>before</em> either store runs. Storing the last element over the first and only then reading the first gives two copies of the same number.</p><p>The array reads <code>5 2 9 8</code> afterwards. Note the offset: element 3 sits twelve bytes along, not three.</p></div></details>
+<details class="prob"><summary data-label="W4.2 (a) · Lecture 6">The data section below starts at 0x10010000. Give the address of each label, and say how many bytes in total the three declarations occupy.<pre>who:    .asciiz "Ann"
+ages:   .word   19, 21
+mark:   .byte   1</pre></summary><div class="sol"><p><code>who</code> &mdash; <strong>0x10010000</strong>, four bytes: three characters and the terminating zero.</p><p><code>ages</code> &mdash; <strong>0x10010004</strong>. The string happens to end on a multiple of 4, so no padding is needed here. Two words is eight bytes, through 0x1001000B.</p><p><code>mark</code> &mdash; <strong>0x1001000C</strong>, one byte.</p><p>Total: 4 + 8 + 1 = <strong>13 bytes</strong>, with no padding at all.</p><p>Compare this with a four-character string: <code>"Anna"</code> would take five bytes, pushing the word array to 0x10010008 and leaving three bytes of padding behind. Count the terminator before you decide whether padding is needed.</p></div></details>
+<details class="prob"><summary data-label="W4.2 (b) · Lecture 6"><code>vals</code> is a five-word array. Write a loop that counts how many of its elements are negative and prints the count.</summary><div class="sol"><pre>la   $t0, vals
+li   $t1, 0            # i
+li   $t2, 0            # count
+loop:   bge  $t1, 5, done
+        lw   $t3, 0($t0)
+        bgez $t3, next
+        addi $t2, $t2, 1
+next:   addi $t0, $t0, 4   # on to the next word
+        addi $t1, $t1, 1
+        j    loop
+done:   li   $v0, 1
+        move $a0, $t2
+        syscall</pre><p>For <code>3, -1, 0, -8, 6</code> this prints <strong>2</strong>. Zero is not negative, so <code>bgez</code> &mdash; branch when greater than or equal to zero &mdash; is the right test to skip on.</p><p>The address advances by <strong>4</strong> and the counter by 1. Those are two different steps doing two different jobs, and mixing them up is the commonest fault in array loops.</p></div></details>
+<details class="prob"><summary data-label="W4.3 (a) · Lecture 6"><code>word: .asciiz "banana"</code>. Write a loop that counts how many times the letter <code>a</code> appears and prints the count.</summary><div class="sol"><pre>la   $t0, word
+li   $t1, 0            # count
+li   $t3, 'a'
+loop:   lbu  $t2, 0($t0)
+        beqz $t2, done
+        bne  $t2, $t3, next
+        addi $t1, $t1, 1
+next:   addi $t0, $t0, 1
+        j    loop
+done:   li   $v0, 1
+        move $a0, $t1
+        syscall</pre><p>It prints <strong>3</strong>.</p><p>Three details carry the marks. The scan is driven by the terminating zero, not by a length you counted yourself. The address advances by <strong>1</strong>, because these are bytes. And the load is <code>lbu</code>: a character is not a signed number, so zero-extension is what you want.</p><p><code>'a'</code> in an instruction is just the number 97; writing <code>li $t3, 97</code> is the same thing, but the character literal says what you meant.</p></div></details>
+<details class="prob"><summary data-label="W4.3 (b) · Lecture 6">Using the same string, write the instructions that change every <code>a</code> to <code>A</code> in place, then print the changed string.</summary><div class="sol"><pre>la   $t0, word
+li   $t3, 'a'
+li   $t4, 'A'
+loop:   lbu  $t2, 0($t0)
+        beqz $t2, show
+        bne  $t2, $t3, next
+        sb   $t4, 0($t0)   # write it back
+next:   addi $t0, $t0, 1
+        j    loop
+show:   li   $v0, 4
+        la   $a0, word
+        syscall</pre><p>It prints <code>bAnAnA</code>.</p><p>The <code>sb</code> is what makes the change real. Loading a byte, changing the register and moving on edits a copy and leaves memory exactly as it was &mdash; the same mistake as updating an array element without storing it back.</p><p><code>'A'</code> is <code>'a'</code> minus 0x20. Subtracting 32 from the byte would work too, and is what you would do if you had to upper-case every letter rather than one.</p></div></details>
+<h3>Problem 6 &middot; Functions and the register contract</h3>
+<details class="prob"><summary data-label="W5.1 (a) · Lecture 7">Write a leaf function <code>avg3</code> that takes three integers in $a0, $a1 and $a2 and returns their mean in $v0, and a <code>main</code> that calls it on 10, 15 and 20 and prints the answer. Integer division is fine.</summary><div class="sol"><pre>        .text
+main:   li   $a0, 10
+        li   $a1, 15
+        li   $a2, 20
+        jal  avg3
+        move $t0, $v0          # rescue it before touching $v0
+        li   $v0, 1
+        move $a0, $t0
+        syscall
+        li   $v0, 10
+        syscall
+
+avg3:   add  $t1, $a0, $a1
+        add  $t1, $t1, $a2
+        li   $t2, 3
+        div  $t1, $t2
+        mflo $v0
+        jr   $ra</pre><p>10 + 15 + 20 = 45, and 45 / 3 = <strong>15</strong>.</p><p>The line that students lose marks on is <code>move $t0, $v0</code>. Without it, <code>li $v0, 1</code> destroys the answer before it can be printed &mdash; the same register carries the return value and the service number.</p></div></details>
+<details class="prob"><summary data-label="W5.1 (b) · Lecture 9"><code>main</code> has a running total in $t5 and needs it after calling <code>avg3</code>. Write the instructions that protect it, and say in one sentence why the function cannot be relied on to leave $t5 alone.</summary><div class="sol"><pre>addiu $sp, $sp, -4
+sw   $t5, 0($sp)
+jal  avg3
+lw   $t5, 0($sp)
+addiu $sp, $sp, 4</pre><p>The $t registers are exactly the ones a function is allowed to use without asking, so anything in them that the caller still needs is the caller's problem to save.</p><p>The stack pointer must come back to where it started. Four bytes down before the call, four bytes up after it &mdash; a frame that is not released leaks a word on every call, and a recursive function that leaks will eventually run out of stack.</p><p>Had the value been in $s5 instead, nothing would be needed here: that promise belongs to the function.</p></div></details>
+<details class="prob"><summary data-label="W5.2 (a) · Lecture 7">Write a leaf function <code>fee</code> that takes a quantity in $a0 and a unit price in $a1 and returns <code>quantity &times; price + 5</code> in $v0, and a <code>main</code> that reads the two numbers, calls it, and prints the answer.</summary><div class="sol"><pre>        .text
+main:   li   $v0, 5
+        syscall
+        move $t0, $v0
+        li   $v0, 5
+        syscall
+        move $a1, $v0
+        move $a0, $t0
+        jal  fee
+        move $t1, $v0          # rescue it
+        li   $v0, 1
+        move $a0, $t1
+        syscall
+        li   $v0, 10
+        syscall
+
+fee:    mul  $v0, $a0, $a1
+        addi $v0, $v0, 5
+        jr   $ra</pre><p>With 4 and 25 the answer is 100 + 5 = <strong>105</strong>.</p><p>Watch the order of the two reads. The first value has to be parked somewhere while the second read happens, because service 5 delivers into $v0 every time; loading $a0 before the second read would lose it.</p></div></details>
+<details class="prob"><summary data-label="W5.2 (b) · Lecture 9">A function wants to keep a running value in <code>$s2</code> while it works. Write the instructions it must add, and say why the rule for $s2 is the opposite of the rule for $t2.</summary><div class="sol"><pre>func:   addiu $sp, $sp, -4
+        sw   $s2, 0($sp)
+        ... use $s2 freely ...
+        lw   $s2, 0($sp)
+        addiu $sp, $sp, 4
+        jr   $ra</pre><p>The <strong>callee</strong> saves the $s registers: a function that uses one has promised to hand it back exactly as it found it, so it saves and restores around its own use.</p><p>The <strong>caller</strong> saves the $t registers: a function may use them without asking, so anything the caller still needs must be protected by the caller before the call.</p><p>The division exists so that neither side has to save everything. If a value is needed across a call, put it in an $s register and the saving is done once, inside the function; if it is scratch, use a $t and nobody saves anything.</p></div></details>
+<details class="prob"><summary data-label="W5.3 (a) · Lecture 7">Write a leaf function <code>countMul</code> that takes n in $a0 and a divisor d in $a1 and returns in $v0 how many of the integers 1 to n are multiples of d. The function contains a loop. Write a <code>main</code> that calls it with n = 20 and d = 6 and prints the answer.</summary><div class="sol"><pre>        .text
+main:   li   $a0, 20
+        li   $a1, 6
+        jal  cmul
+        move $t4, $v0
+        li   $v0, 1
+        move $a0, $t4
+        syscall
+        li   $v0, 10
+        syscall
+
+cmul:   li   $v0, 0            # count
+        move $t0, $a1         # the next multiple
+loop:   bgt  $t0, $a0, back
+        addi $v0, $v0, 1
+        add  $t0, $t0, $a1
+        j    loop
+back:   jr   $ra</pre><p>Walking the multiples themselves &mdash; 6, 12, 18, 24 &mdash; avoids any remainder test. 24 is past 20, so the answer is <strong>3</strong>.</p><p>The function builds its answer directly in $v0, which is fine: $v0 is where the answer has to end up, and nothing else in the function needs it.</p></div></details>
+<details class="prob"><summary data-label="W5.3 (b) · Lecture 9"><code>main</code> calls <code>fee</code>, and <code>fee</code> now needs to call <code>tax</code> before it returns. Write the instructions <code>fee</code> must gain, and say exactly what happens if they are left out.</summary><div class="sol"><pre>fee:    addiu $sp, $sp, -4
+        sw   $ra, 0($sp)
+        ...
+        jal  tax
+        ...
+        lw   $ra, 0($sp)
+        addiu $sp, $sp, 4
+        jr   $ra</pre><p>Without them: <code>jal tax</code> overwrites $ra with the address of the instruction after it &mdash; an address <em>inside</em> <code>fee</code>. When <code>fee</code> then runs <code>jr $ra</code> it jumps back into itself rather than returning to <code>main</code>, and the program loops through the tail of <code>fee</code> for ever.</p><p>This is the moment a function stops being a leaf. A leaf needs no frame at all; the instant it makes a call of its own, it needs one.</p><p>Restore <em>after</em> the call, not before. Restoring first puts the right value in $ra and then lets <code>jal</code> destroy it again.</p></div></details>
+<h3>Problem 7 &middot; Heap memory and records</h3>
+<details class="prob"><summary data-label="W6.1 (a) · Lecture 10">A record holds an integer <code>id</code> at offset 0 and a character <code>grade</code> at offset 4, with three bytes of padding, so one record is 8 bytes. Write the instructions that request heap space for <em>three</em> of these records and keep the address of the first in $s0. State the byte count and why.</summary><div class="sol"><pre>li   $a0, 24            # 3 records at 8 bytes each
+li   $v0, 9
+syscall
+move $s0, $v0          # keep it before $v0 is reused</pre><p>Service 9 counts <strong>bytes</strong>, never records or elements. Three eight-byte records is 24.</p><p>The padding is part of the size. Asking for 5 bytes per record &mdash; four for the integer, one for the character &mdash; would put the second record's integer at an address that is not a multiple of 4, and the first <code>lw</code> into it would raise an alignment error.</p></div></details>
+<details class="prob"><summary data-label="W6.1 (b) · Lecture 10">$s0 holds the address of the first record. Write the instructions that store id = 51 and grade = <code>'A'</code> into the <em>second</em> record, then read both fields back and print the id followed by the grade.</summary><div class="sol"><pre>li   $t0, 51
+sw   $t0, 8($s0)       # one whole record along
+li   $t1, 'A'
+sb   $t1, 12($s0)      # its byte field, 4 further on
+
+lw   $a0, 8($s0)
+li   $v0, 1
+syscall
+lbu  $a0, 12($s0)
+li   $v0, 11
+syscall</pre><p>It prints <code>51A</code>.</p><p>The second record's offsets are the first record's plus the record size: 0 + 8 and 4 + 8. The stride is the whole record, padding included.</p><p>Match the instruction to the field width. <code>sw</code> on the character field would write four bytes and overrun the padding; service 1 on the character would print 65 rather than <code>A</code>.</p></div></details>
+<details class="prob"><summary data-label="W6.2 (a) · Lecture 10">Write the instructions that request heap space for an array of six words, keep its address in $s0, and fill it with the squares 1, 4, 9, 16, 25, 36.</summary><div class="sol"><pre>li   $a0, 24            # 6 words at 4 bytes each
+li   $v0, 9
+syscall
+move $s0, $v0
+
+move $t0, $s0          # a copy to walk with
+li   $t1, 1            # i
+fill:   bgt  $t1, 6, done
+        mul  $t2, $t1, $t1
+        sw   $t2, 0($t0)
+        addi $t0, $t0, 4
+        addi $t1, $t1, 1
+        j    fill
+done:</pre><p>Six elements of four bytes is <strong>24</strong>. The service counts bytes, never elements.</p><p>$s0 keeps the address of the block and <code>$t0</code> does the walking. Advancing $s0 itself would leave you with a pointer to the end of the array and no way back to the start.</p></div></details>
+<details class="prob"><summary data-label="W6.2 (b) · Lecture 10">Write a second loop that adds the six words up and prints the total, and say what has to happen to the address register before it starts.</summary><div class="sol"><pre>move $t0, $s0          # back to the start
+li   $t1, 0            # i
+li   $t2, 0            # total
+sum:    bge  $t1, 6, show
+        lw   $t3, 0($t0)
+        add  $t2, $t2, $t3
+        addi $t0, $t0, 4
+        addi $t1, $t1, 1
+        j    sum
+show:   li   $v0, 1
+        move $a0, $t2
+        syscall</pre><p>The total is 1 + 4 + 9 + 16 + 25 + 36 = <strong>91</strong>.</p><p>The first line is the answer to the question: the walking register <strong>must be reset to $s0</strong>. The filling loop left it pointing one word past the end of the block, and a second loop starting from there reads six words of whatever happens to follow.</p><p>That is the practical reason for keeping the block's address in a saved register and never moving it.</p></div></details>
+<details class="prob"><summary data-label="W6.3 (a) · Lecture 10">A record holds a character <code>code</code> at offset 0, three bytes of padding, and an integer <code>qty</code> at offset 4. How many bytes is one record, why is the padding there, and what byte count should service 9 be given for four of them?</summary><div class="sol"><p>One record is <strong>8 bytes</strong>: one for the character, three of padding, four for the integer.</p><p>The padding is there so the integer starts on a multiple of 4. Without it the integer would sit at offset 1, and <code>lw</code> at an address that is not a multiple of 4 raises an alignment error at run time.</p><p>It also has to be counted in the <em>stride</em>. The second record starts 8 bytes along, not 5 &mdash; otherwise every record after the first is misaligned too.</p><p>Four records: <strong>32 bytes</strong>.</p><pre>li   $a0, 32
+li   $v0, 9
+syscall
+move $s0, $v0</pre></div></details>
+<details class="prob"><summary data-label="W6.3 (b) · Lecture 10">$s0 holds the address of the first record. Write the instructions that set the <em>third</em> record's code to <code>'C'</code> and its qty to 12, then add 3 to that qty and print the result followed by the code character.</summary><div class="sol"><pre>li   $t0, 'C'
+sb   $t0, 16($s0)      # record 3 starts 2 * 8 bytes along
+li   $t1, 12
+sw   $t1, 20($s0)      # its qty is 4 further on
+
+lw   $t1, 20($s0)
+addi $t1, $t1, 3
+sw   $t1, 20($s0)      # store it back
+
+lw   $a0, 20($s0)
+li   $v0, 1
+syscall
+lbu  $a0, 16($s0)
+li   $v0, 11
+syscall</pre><p>It prints <code>15C</code>.</p><p>Record 3 is at offset 2 &times; 8 = 16, and within it the integer is at +4, so 20. Count records from zero when you multiply by the stride.</p><p>The <code>sw</code> after the addition is what makes the change outlive the register. Reading the field back before printing, as here, is a cheap way to prove it really happened.</p></div></details>
+<h3>Problem 8 &middot; Recursion</h3>
+<details class="prob"><summary data-label="W7.1 (a) · Lecture 11">Translate this into MIPS, using the course convention: argument in $a0, answer in $v1, $ra saved on the stack.<pre>int maxDigit(int n) {
+    if (n &lt; 10) return n;
+    int rest = maxDigit(n / 10);
+    int last = n % 10;
+    return (last &gt; rest) ? last : rest;
+}</pre></summary><div class="sol"><pre>maxd:   addiu $sp, $sp, -8
+        sw   $ra, 4($sp)
+        sw   $a0, 0($sp)        # n is needed again after the call
+        li   $t0, 10
+        blt  $a0, $t0, base
+        div  $a0, $t0
+        mflo $a0            # n / 10
+        jal  maxd               # $v1 = max digit of the rest
+        lw   $a0, 0($sp)        # n back
+        li   $t0, 10
+        div  $a0, $t0
+        mfhi $t1                # last digit
+        ble  $t1, $v1, finish   # keep the deeper answer
+        move $v1, $t1
+        j    finish
+base:   move $v1, $a0
+finish: lw   $ra, 4($sp)
+        addiu $sp, $sp, 8
+        jr   $ra</pre><p>Two words in the frame, not one. <code>$ra</code> has to survive the recursive call, and so does <code>n</code> &mdash; the call changes $a0, and the last digit cannot be computed without n.</p><p>The comparison happens <em>after</em> the call returns. Nothing can be compared against an answer that does not exist yet.</p></div></details>
+<details class="prob"><summary data-label="W7.1 (b) · Lecture 11">List the calls <code>maxDigit(4072)</code> makes, in order, and give the value it returns.</summary><div class="sol"><p>Four calls, going down by one digit each time:</p><pre>maxDigit(4072)
+  maxDigit(407)
+    maxDigit(40)
+      maxDigit(4)   ← base case, returns 4</pre><p>Then the comparisons happen on the way back up, each against the digit that call set aside:</p><pre>maxDigit(40)   : last = 0, rest = 4  → 4
+maxDigit(407)  : last = 7, rest = 4  → 7
+maxDigit(4072) : last = 2, rest = 7  → 7</pre><p>The value returned is <strong>7</strong>.</p><p>Notice that four copies of the function are alive at the deepest point, each with its own two-word frame holding its own n and its own return address. That is what the stack is for.</p></div></details>
+<details class="prob"><summary data-label="W7.2 (a) · Lecture 11">Translate this into MIPS, using the course convention: argument in $a0, answer in $v1, $ra saved on the stack.<pre>int sumSquares(int n) {
+    if (n == 0) return 0;
+    return n * n + sumSquares(n - 1);
+}</pre></summary><div class="sol"><pre>sumsq:  addiu $sp, $sp, -8
+        sw   $ra, 4($sp)
+        sw   $a0, 0($sp)        # n is needed after the call
+        beqz $a0, base
+        addiu $a0, $a0, -1
+        jal  sumsq
+        lw   $a0, 0($sp)        # n back
+        mul  $t0, $a0, $a0
+        addu $v1, $v1, $t0      # add this term to the deeper answer
+        j    finish
+base:   li   $v1, 0
+finish: lw   $ra, 4($sp)
+        addiu $sp, $sp, 8
+        jr   $ra</pre><p>Two words in the frame: <code>$ra</code>, which the recursive call overwrites, and <code>n</code>, which the recursive call also overwrites and which is needed afterwards to form <code>n * n</code>.</p><p>The multiplication and the addition happen <em>after</em> the call returns. Nothing can be added to an answer that does not exist yet.</p></div></details>
+<details class="prob"><summary data-label="W7.2 (b) · Lecture 11">Trace <code>sumSquares(4)</code>: list the calls, say what the base case returns, and show the additions on the way back up.</summary><div class="sol"><p>Five calls, going down to zero:</p><pre>sumSquares(4)
+  sumSquares(3)
+    sumSquares(2)
+      sumSquares(1)
+        sumSquares(0)   ← base case, returns 0</pre><p>Then each call adds its own square to what came back:</p><pre>sumSquares(1) : 0 + 1²  = 1
+sumSquares(2) : 1 + 2²  = 5
+sumSquares(3) : 5 + 3²  = 14
+sumSquares(4) : 14 + 4² = 30</pre><p>The answer is <strong>30</strong>.</p><p>At the deepest point five frames are live, each holding its own n and its own return address &mdash; forty bytes of stack for an answer you could have found with a loop and two registers. That is the trade recursion makes.</p></div></details>
+<details class="prob"><summary data-label="W7.3 (a) · Lecture 11">Translate this into MIPS, using the course convention: argument in $a0, answer in $v1, $ra saved on the stack.<pre>int evenDigits(int n) {
+    if (n == 0) return 0;
+    int last = n % 10;
+    int rest = evenDigits(n / 10);
+    if (last % 2 == 0) return rest + 1;
+    return rest;
+}</pre></summary><div class="sol"><pre>evd:    addiu $sp, $sp, -8
+        sw   $ra, 4($sp)
+        sw   $a0, 0($sp)
+        beqz $a0, base
+        li   $t0, 10
+        div  $a0, $t0
+        mflo $a0                # n / 10
+        jal  evd
+        lw   $a0, 0($sp)        # n back
+        li   $t0, 10
+        div  $a0, $t0
+        mfhi $t1                # the last digit
+        andi $t2, $t1, 1        # 1 when that digit is odd
+        bnez $t2, finish
+        addiu $v1, $v1, 1
+        j    finish
+base:   li   $v1, 0
+finish: lw   $ra, 4($sp)
+        addiu $sp, $sp, 8
+        jr   $ra</pre><p>The division is done twice &mdash; once for the quotient that goes into the recursive call, once after it returns for the remainder. HI and LO do not survive the call, so the second <code>div</code> is not wasted work.</p><p>Keeping the remainder in a $t register across the <code>jal</code> would not work either: the deeper call is the same code and uses the same registers.</p></div></details>
+<details class="prob"><summary data-label="W7.3 (b) · Lecture 11">Give the value of <code>evenDigits(4072)</code>, and explain why the function cannot keep the last digit in a $t register across the recursive call.</summary><div class="sol"><p>The digits are 4, 0, 7 and 2. Three of them are even, so the value is <strong>3</strong>. (Zero is even.)</p><p>A $t register is not preserved across a call, and here the problem is sharper than the usual contract argument: the function that gets called is <em>this same function</em>. It runs the same instructions and writes the same registers, so by the time the call returns, $t1 holds that call's last digit, not this one's.</p><p>Anything a recursive function needs after its own call goes in the frame, because each copy of the function has its own frame and they do not collide. That is the difference between the stack and a register.</p></div></details>
+<h2 id="partb"><span class="secnum">F.6</span>Part B refresher</h2>
+<p>Only for students whose midterm was below 50. Six problems across the four topics Part B draws on. If you want more, the <a href="ex-midterm-review.html">midterm review page</a> has forty-three, and the exercise sets behind it have a hundred and eighty more.</p>
+<details class="prob"><summary data-label="P1 · number bases">Convert <strong>1870</strong> to binary by repeated division, showing the chain of remainders, then write it in hexadecimal without dividing again.</summary><div class="sol"><p><strong>Repeated division by 2.</strong> Read the remainders bottom to top.</p><div class="tablewrap"><table><thead><tr><th>&divide;2</th><th>quotient</th><th>remainder</th></tr></thead><tbody><tr><td>1870</td><td>935</td><td><strong>0</strong></td></tr><tr><td>935</td><td>467</td><td><strong>1</strong></td></tr><tr><td>467</td><td>233</td><td><strong>1</strong></td></tr><tr><td>233</td><td>116</td><td><strong>1</strong></td></tr><tr><td>116</td><td>58</td><td><strong>0</strong></td></tr><tr><td>58</td><td>29</td><td><strong>0</strong></td></tr><tr><td>29</td><td>14</td><td><strong>1</strong></td></tr><tr><td>14</td><td>7</td><td><strong>0</strong></td></tr><tr><td>7</td><td>3</td><td><strong>1</strong></td></tr><tr><td>3</td><td>1</td><td><strong>1</strong></td></tr><tr><td>1</td><td>0</td><td><strong>1</strong></td></tr></tbody></table></div><p>Bottom to top: <span class="bin">11101001110</span>, 11 bits. Check by place value: 1024 + 512 + 256 + 64 + 8 + 4 + 2 = 1870.</p><p><strong>Hexadecimal</strong> &mdash; pad to a multiple of four bits and group <em>from the right</em>:</p><p class="morseline">0111 0100 1110 &rarr; <span class="hex">0x74E</span></p><p>Grouping from the left instead is the usual slip, and it gives a different number entirely.</p></div></details>
+<details class="prob"><summary data-label="P2 · character codes">The ASCII code for <code>P</code> is 0x50. Give the code for <code>p</code>, say which single bit differs, and say which character the byte 0x39 holds.</summary><div class="sol"><p><code>p</code> is <strong>0x70</strong>. The two differ only in bit 5, worth 0x20: setting that bit turns an upper-case letter into the matching lower-case one, and clearing it does the reverse.</p><p>0x39 is <strong><code>9</code></strong> &mdash; the digit character, not the number 9. The digits run from 0x30 to 0x39, which is why a program that reads a digit character subtracts 0x30 to get its value.</p></div></details>
+<details class="prob"><summary data-label="P3 · two's complement">Write <strong>&minus;58</strong> in 8-bit two's complement, showing the steps.</summary><div class="sol"><p>Write the magnitude in 8 bits, flip every bit, then add 1.</p><p class="morseline">58 = <span class="bin">0011 1010</span></p><p class="morseline">flip &rarr; <span class="bin">1100 0101</span></p><p class="morseline">+ 1 &rarr; <strong><span class="bin">1100 0110</span></strong> &nbsp; (0xC6)</p><p>Check it: adding 58 and -58 should give zero in eight bits, and it does &mdash; the carry out of the top bit is discarded.</p></div></details>
+<details class="prob"><summary data-label="P4 · two's complement arithmetic">Using 8-bit two's complement, compute <strong>75 + 58</strong>. Give the result in binary and in decimal, and say whether it overflowed and how you can tell.</summary><div class="sol"><p class="morseline"><span class="bin">0100 1011</span> + <span class="bin">0011 1010</span> = <strong><span class="bin">1000 0101</span></strong></p><p>Read as a signed 8-bit value that is <strong>-123</strong>.</p><p>This <strong>is</strong> an overflow. Two positive values produced a negative result, which is the test. The true sum 133 is outside the 8-bit signed range &minus;128 to 127, so it could never have fitted.</p><p>The test is never &ldquo;was there a carry out of the top bit&rdquo; &mdash; a carry out is normal in two’s complement addition and is thrown away. The test is whether two operands of the same sign produced a result of the other sign.</p></div></details>
+<details class="prob"><summary data-label="P5 · K-maps">Give the minimal sum-of-products form of F(A, B, C, D) = &Sigma;(0, 2, 5, 7, 8, 10, 13, 15), and say how many groups you used.</summary><div class="sol"><div class="tablewrap"><table class="tt"><thead><tr><th>AB&nbsp;\&nbsp;CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead><tbody><tr><th>00</th><td class="one">1</td><td>0</td><td>0</td><td class="one">1</td></tr><tr><th>01</th><td>0</td><td class="one">1</td><td class="one">1</td><td>0</td></tr><tr><th>11</th><td>0</td><td class="one">1</td><td class="one">1</td><td>0</td></tr><tr><th>10</th><td class="one">1</td><td>0</td><td>0</td><td class="one">1</td></tr></tbody></table></div><p>The 1 cells line up in two blocks of four. Every cell with B = 0 and D = 0 is a 1, and every cell with B = 1 and D = 1 is a 1; nothing else is.</p><p>Minimal sum of products: <strong>F = B′D′ + BD</strong>, using <strong>2 groups</strong>.</p><p>Both groups wrap: the four cells are not adjacent on the page, but a K-map joins its edges, so the top row touches the bottom and the left column touches the right. Written out, this function is 1 exactly when B and D agree &mdash; the complement of B &oplus; D.</p></div></details>
+<details class="prob"><summary data-label="P6 · IEEE 754">Convert <strong>&minus;21.5</strong> to IEEE 754 single precision, then decode the pattern <code>0 10000011 10010000000000000000000</code> back to a decimal value.</summary><div class="sol"><p><strong>Converting &minus;21.5.</strong> The magnitude in binary is <span class="bin">10101.1</span>. Move the point left 4 places to normalise: 1.01011 &times; 2<sup>4</sup>.</p><p>Sign <strong>1</strong>, because the number is negative. Exponent field 4 + 127 = <strong>131</strong> = <span class="bin">10000011</span>. Mantissa: the bits after the leading 1, padded to 23 places.</p><p class="morseline"><strong><span class="bin">1 10000011 01011000000000000000000</span></strong> &nbsp; (0xC1AC0000)</p><p>The leading 1 is not stored. It is always there in a normalised number, so storing it would waste a bit.</p><p><strong>Decoding the second pattern.</strong> The exponent field is <span class="bin">10000011</span> = 131, so the actual exponent is 131 &minus; 127 = 4. Restoring the hidden 1 gives 1.1001 &times; 2<sup>4</sup> = <span class="bin">11001.</span> = <strong>25</strong>.</p><p>Sign bit 0, so it is positive. Negating a float means flipping that one bit and nothing else &mdash; never flip-all-and-add-one, which is the integer rule and would wreck the exponent.</p></div></details>
+<h2 id="traps"><span class="secnum">F.7</span>Twelve things that cost marks</h2>
+<p>Collected from the mistakes that actually show up, in rough order of how much they cost.</p>
+<ol class="revplan">
+<li><strong>Printing before rescuing the answer.</strong> A function returns in $v0, and the very next thing a print needs is $v0 for the service number. <code>move</code> the answer into a $t register the instant the call returns. This single omission costs more marks across a paper than anything else on this list.</li>
+<li><strong>Forgetting the jump past the other arm.</strong> An <code>if</code> whose <em>then</em> arm does not end in a <code>j</code> runs both arms. A label is a place, not a wall.</li>
+<li><strong>Using an index where a byte offset belongs.</strong> Element <em>i</em> of a word array sits at <em>i</em> &times; 4 bytes. Leaving out the <code>sll</code> by 2 reads from inside the wrong word and prints a number that looks like nonsense.</li>
+<li><strong>Expecting labels at consecutive addresses.</strong> A <code>.word</code> after a <code>.byte</code> is pushed to the next multiple of 4. Work the padding out before you write any address down.</li>
+<li><strong><code>sw</code> on a byte field.</strong> Storing a character with <code>sw</code> writes four bytes and tramples whatever follows. Match the instruction to the width of the field: <code>lw</code>/<code>sw</code> for integers, <code>lbu</code>/<code>sb</code> for characters.</li>
+<li><strong>Reading the quotient when you wanted the remainder.</strong> <code>mflo</code> is the quotient and <code>mfhi</code> is the remainder, and nothing complains if you swap them. Retrieve both before any other multiply or divide runs, because the second one overwrites HI and LO.</li>
+<li><strong>Not saving $ra in a function that calls.</strong> <code>jal</code> overwrites $ra, so a function that makes a call must save it on entry and restore it just before <code>jr $ra</code> &mdash; and restore it <em>after</em> the call, not before.</li>
+<li><strong>A frame that holds too little.</strong> If a value is still needed after a call, it goes in the frame too, not just $ra. The usual casualty is the argument itself, destroyed by the recursive call or by a print.</li>
+<li><strong>Leaving the stack pointer where it is not.</strong> Every <code>addiu $sp, $sp, -n</code> needs its matching <code>addiu $sp, $sp, n</code> on every path out of the function, including the base case.</li>
+<li><strong>Asking service 9 for the wrong number.</strong> The heap allocator counts bytes. Elements &times; size, and the size of a record includes its padding.</li>
+<li><strong>Testing a bound with the wrong comparison.</strong> &ldquo;Up to and including n&rdquo; needs <code>&le;</code>. Check your loop on the smallest legal input and on n itself before you trust it.</li>
+<li><strong>Writing an answer with no working.</strong> The syllabus is explicit: an answer on its own earns no credit, even when it is right. On a translation problem, a short register map &mdash; <em>$t0 is i, $t1 is the total</em> &mdash; is working, and it takes ten seconds.</li>
+</ol>
+<div class="box note"><span class="bt">The last hour</span>
+<p>If you have one hour left to revise, spend it writing code rather than reading it: Problems W2, W5 and W7 above, on paper, from a blank sheet. Translating, the register contract and recursion are where the marks concentrate, and all three are things you can only learn by doing.</p></div>
+<nav class="pagenav">
+<a class="prev" href="ex-midterm-review.html"><span>Previous</span>Review. Midterm review</a>
+<a class="next" href="setup-logisim.html"><span>Next</span>A. Installing Logisim-Evolution</a>
+</nav>
+</main>
+</div>
+<script src="assets/notes.js"></script>
+</body>
+</html>
