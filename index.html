@@ -23,9 +23,10 @@
     <li><a href="#mips"><span class="t">1</span>MIPS lectures</a></li>
     <li><a href="#exercises"><span class="t">2</span>Exercise sets</a></li>
     <li><a href="#review"><span class="t">3</span>Before the midterm</a></li>
-    <li><a href="#software"><span class="t">4</span>Software and setup</a></li>
-    <li><a href="#links"><span class="t">5</span>Textbooks and reference</a></li>
-    <li><a href="#how"><span class="t">6</span>How to use this page</a></li>
+    <li><a href="#final"><span class="t">4</span>Before the final</a></li>
+<li><a href="#software"><span class="t">5</span>Software and setup</a></li>
+    <li><a href="#links"><span class="t">6</span>Textbooks and reference</a></li>
+    <li><a href="#how"><span class="t">7</span>How to use this page</a></li>
   </ol></aside>
   <main>
 
@@ -58,11 +59,9 @@ complete programs to open in MARS. Install MARS first &mdash;
   <li><a href="mips-08-review-and-translation.html"><span class="cn">8</span><span class="ct">MIPS review and translation practice<span class="cs">A consolidating lecture: the syntax and register rules from Lectures 1&ndash;7 gathered in one place, with links straight back to the section that introduced each one, then whole programs translated both ways between C++ and MIPS &mdash; passing values and arrays, holding on to results, and wiring function calls to input and output. Three guided walkthroughs, one class exercise and six practice problems, with seven complete programs for MARS.</span></span></a></li>
   <li><a href="mips-09-stack-and-nested-calls.html"><span class="cn">9</span><span class="ct">The stack and nested calls<span class="cs">Why a function that calls another function has to save its return address first: the stack pointer, pushing and popping a word, and restoring <code>$ra</code> before the return. Holding completed arithmetic terms and a second call&rsquo;s arguments on the stack; reversing a string with a byte stack; the caller-save and callee-save halves of the register contract; and all of it put together on f calls g calls h. Three guided walkthroughs, one class exercise and six practice problems, with ten complete programs for MARS.</span></span></a></li>
   <li><a href="mips-10-heap-and-records.html"><span class="cn">10</span><span class="ct">Heap memory and a simple record<span class="cs">Asking the system for storage while the program is running: service <code>9</code>, the byte count to ask for, and keeping the address it hands back. Copying static words into the block a word at a time, reaching a word through a pointer, then laying out a record as a fixed set of byte offsets &mdash; integer fields with <code>lw</code> and <code>sw</code>, a character field with <code>lbu</code> and <code>sb</code> &mdash; and reading the fields back out. Three guided walkthroughs, one class exercise and six practice problems, with eight complete programs for MARS.</span></span></a></li>
+  <li><a href="mips-11-recursion.html"><span class="cn">11</span><span class="ct">Recursion<span class="cs">A function that calls itself, built on one example: multiply by repeated addition. The base case, the arguments and the answer in <code>$v1</code>; saving the return address on the way down and finishing the addition on the way back up; and what the stack looks like when several copies of the same function are alive at once. Three guided walkthroughs, one class exercise and six practice problems, with seven complete programs for MARS.</span></span></a></li>
+  <li><a href="mips-12-practice-and-review.html"><span class="cn">12</span><span class="ct">MIPS programming practice<span class="cs">The last lecture, and all practice: a quadratic, a countdown, uppercasing and comparing strings, vowels and unique vowels, a row of binomial coefficients, printing a matrix with two loops, and a nested function call that has to save and restore across it. Three guided walkthroughs, one class exercise and seven practice problems, with thirteen complete programs for MARS.</span></span></a></li>
 </ol>
-
-<div class="box note"><span class="bt">More coming</span>
-<p>Lectures 11 and 12 &mdash; recursion, and a final programming-practice
-lecture &mdash; will appear here as we reach them.</p></div>
 
 <h2 id="exercises">Exercise sets</h2>
 <p>Each set follows a topic we have covered in class. Work the problems on paper
@@ -89,6 +88,11 @@ assembly language will appear here as we reach them.</p></div>
 <h2 id="review">Before the midterm</h2>
 <ol class="chlist">
   <li><a href="ex-midterm-review.html"><span class="cn">R</span><span class="ct">Midterm review: a practice paper<span class="cs">What the midterm covers and how it is marked; a checklist of the things worth being able to do cold; then a full practice paper built to the shape of the exam &mdash; nineteen multiple-choice questions and eight worked problems, one for each kind of question the paper asks. None of it overlaps the exam or the sets above. 43 exercises.</span></span></a></li>
+</ol>
+
+<h2 id="final">Before the final</h2>
+<ol class="chlist">
+  <li><a href="ex-final-review.html"><span class="cn">F</span><span class="ct">Final review: a practice paper<span class="cs">What the final covers and how the two parts work; a reference card of the registers, services and sizes worth knowing cold; then a practice paper built to the shape of the exam &mdash; eighteen multiple-choice questions, twenty-one worked problems &mdash; three for each problem on the paper &mdash; and a short refresher on the Part B topics. None of it appears on the exam or in the lectures’ own practice sets. 66 problems.</span></span></a></li>
 </ol>
 
 <h2 id="software">Software and setup</h2>
